@@ -194,7 +194,7 @@ export function ChallengeViewer({ challenge }: ChallengeViewerProps) {
             }`}
           >
             <ShieldAlert className="w-4 h-4" />
-            <span>2. Audit & Violations ({challenge.violations.length})</span>
+            <span>2. Inspection &amp; Violations ({challenge.violations.length})</span>
           </button>
 
           <button

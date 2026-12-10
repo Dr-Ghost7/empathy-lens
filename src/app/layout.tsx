@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: 'Empathy Lens | Web Accessibility & Vision Simulator',
   description:
-    'Experience the web through visual, motor, and situational accessibility lenses. Audit live websites and test accessible patterns.',
+    'Experience the web through visual, motor, and situational accessibility lenses. Test live websites and compare accessible UI patterns.',
   keywords: [
     'accessibility',
     'a11y',

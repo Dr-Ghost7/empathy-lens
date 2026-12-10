@@ -1,5 +1,5 @@
 import React from 'react';
-import { Eye, Shield, Users, Sparkles, BookOpen, ExternalLink, Code } from 'lucide-react';
+import { Shield, Users, Code } from 'lucide-react';
 
 export default function AboutPage() {
   return (
@@ -25,7 +25,7 @@ export default function AboutPage() {
         <div className="flex items-center gap-3 pb-4 border-b border-zinc-800">
           <Users className="w-5 h-5 text-emerald-400" />
           <h2 className="text-lg font-bold text-white">
-            The Microsoft Inclusive Design "Persona Spectrum"
+            The Microsoft Inclusive Design &ldquo;Persona Spectrum&rdquo;
           </h2>
         </div>
 
@@ -102,11 +102,38 @@ export default function AboutPage() {
           <div className="space-y-1.5 pt-3 border-t border-zinc-800">
             <h3 className="font-bold text-white text-sm">3. Ambient Sunlight & Reflection Glare</h3>
             <p>
-              Direct outdoor daylight reaches 100,000 lux. We combine high-ambient CSS screen blend modes
-              with luminance compression to demonstrate why light slate text (#94a3b8) on white backgrounds
-              fails completely in practical conditions.
+              Direct outdoor daylight reaches 100,000 lux. The sunlight lens combines high-ambient
+              CSS screen blend modes with luminance compression to demonstrate why light slate text
+              (#94a3b8) on white backgrounds fails completely in practical conditions.
             </p>
           </div>
+        </div>
+      </div>
+
+      {/* Simulation Limits & Approximations */}
+      <div className="bg-zinc-900 border border-amber-500/30 rounded-3xl p-8 shadow-xl space-y-5">
+        <div className="flex items-center gap-3 pb-4 border-b border-zinc-800">
+          <Shield className="w-5 h-5 text-amber-400" />
+          <h2 className="text-lg font-bold text-white">
+            Simulation Limits &amp; Approximations
+          </h2>
+        </div>
+
+        <div className="space-y-3 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+          <p>
+            Every lens in Empathy Lens is a <strong>technical approximation</strong> of a real-world
+            condition, not a clinical model or a substitute for lived experience. CSS blur filters,
+            RGB matrix transforms, and synthetic pointer noise illustrate common points of friction,
+            but human perception varies widely—people also adapt using screen readers, voice
+            control, custom OS contrast modes, and browser zoom.
+          </p>
+          <p className="text-zinc-400">
+            Empathy Lens is also distinct from automated rule checkers such as{' '}
+            <code className="text-emerald-400 font-mono">axe-core</code> or Lighthouse. Those
+            tools verify programmatic DOM rules (missing labels, ARIA attributes, contrast ratios),
+            while these lenses let you feel interaction friction visually and physically. Use both
+            alongside real assistive-technology testing.
+          </p>
         </div>
       </div>
     </div>

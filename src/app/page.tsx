@@ -199,8 +199,8 @@ export default function HomePage() {
 
         <p className="text-base sm:text-lg text-zinc-400 leading-relaxed">
           Experience how low contrast, color vision deficiencies, tremors, and keyboard constraints
-          affect users in real life. Test simulated UI components below, or audit any live website with
-          our Chrome extension.
+          affect users in real life. Test simulated UI components below, or simulate these
+          conditions on any live website with the Chrome extension.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
@@ -224,6 +224,7 @@ export default function HomePage() {
 
       {/* Simulator Section */}
       <section id="simulator" className="space-y-6 scroll-mt-24">
+        <h2 className="sr-only">Interactive Simulator</h2>
         {/* Scenario Switcher Tabs */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800/80 pb-4">
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
@@ -269,8 +270,11 @@ export default function HomePage() {
         {/* Lens Controller Bar */}
         <div className="bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 text-xs">
           <div className="flex items-center gap-2">
-            <span className="text-zinc-400 font-medium">Active Lens:</span>
+            <label htmlFor="active-lens-select" className="text-zinc-400 font-medium">
+              Active Lens:
+            </label>
             <select
+              id="active-lens-select"
               value={activeLens}
               onChange={(e) => handleLensChange(e.target.value as LensId)}
               className="bg-zinc-800 border border-zinc-700 text-white rounded-lg px-2.5 py-1.5 text-xs font-medium focus:outline-none focus:border-emerald-500 cursor-pointer"
@@ -332,7 +336,7 @@ export default function HomePage() {
             <div className="flex items-center gap-2 text-zinc-300 font-semibold">
               <Code2 className="w-4 h-4 text-emerald-400" />
               <span>Technical Breakdown & Code Difference</span>
-              <span className="text-[11px] text-zinc-500 font-mono">({selectedPreset.wcagRule})</span>
+              <span className="text-[11px] text-zinc-400 font-mono">({selectedPreset.wcagRule})</span>
             </div>
             {showExplanation ? (
               <ChevronUp className="w-4 h-4 text-zinc-400" />
@@ -349,7 +353,7 @@ export default function HomePage() {
                 {/* Flawed Code */}
                 <div className="bg-zinc-950 p-4 rounded-xl border border-rose-900/40 space-y-2">
                   <div className="text-[10px] font-mono text-rose-400 font-bold uppercase">
-                    ❌ Anti-Pattern (Fails Audit)
+                    ❌ Anti-Pattern (Inaccessible)
                   </div>
                   <pre className="text-rose-200/90 font-mono text-[11px] whitespace-pre-wrap leading-relaxed overflow-x-auto">
                     {selectedPreset.codeFlawed}
@@ -379,7 +383,7 @@ export default function HomePage() {
             <span>Browser Extension (Manifest V3)</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-            Audit Any Website in the Wild
+            Test Any Website in the Wild
           </h2>
           <p className="text-sm text-zinc-400 leading-relaxed">
             Want to test your company&apos;s checkout, Stripe, GitHub, or any external website? The
@@ -387,6 +391,22 @@ export default function HomePage() {
             browser tab.
           </p>
         </div>
+
+        {/* Recorded Extension Demo */}
+        <figure className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-3 sm:p-4 shadow-xl space-y-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/extension-demo.gif"
+            alt="Screen recording of the Empathy Lens Chrome extension running on stripe.com, cycling through Deuteranopia, Bright Sun Glare, Tunnel Vision, and Hand Tremor simulations."
+            width={800}
+            height={517}
+            className="w-full h-auto rounded-xl border border-zinc-800"
+          />
+          <figcaption className="text-xs text-zinc-400 text-center">
+            Live extension preview on stripe.com — cycling through Deuteranopia, Bright Sun Glare,
+            Tunnel Vision, and Hand Tremor.
+          </figcaption>
+        </figure>
 
         {/* 3 Step Setup Guide */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
@@ -431,7 +451,7 @@ export default function HomePage() {
         {/* Quick link to repo */}
         <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <h4 className="font-bold text-white text-sm">Source Code & Unpacked Extension</h4>
+            <h3 className="font-bold text-white text-sm">Source Code &amp; Unpacked Extension</h3>
             <p className="text-xs text-zinc-400">
               Complete Manifest V3 code, SVG filter matrices, and content scripts ready to run.
             </p>
