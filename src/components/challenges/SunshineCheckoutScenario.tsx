@@ -20,7 +20,6 @@ export function SunshineCheckoutScenario({ appliedFixes, onSuccess }: ScenarioPr
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [clickCount, setClickCount] = useState(0);
-  const [duplicateCharges, setDuplicateCharges] = useState(0);
 
   const hasHighContrast = appliedFixes['high_contrast'] ?? false;
   const hasSemanticLabels = appliedFixes['semantic_labels'] ?? false;
@@ -78,7 +77,7 @@ export function SunshineCheckoutScenario({ appliedFixes, onSuccess }: ScenarioPr
               <WifiOff className="w-3 h-3" /> 2G Subway Tunnel
             </span>
           )}
-          <span className="text-xs font-semibold text-slate-500 bg-slate-200/80 px-2 py-0.5 rounded">
+          <span className="text-xs font-semibold text-slate-700 bg-slate-200 px-2 py-0.5 rounded">
             Order #8492
           </span>
         </div>
@@ -88,9 +87,9 @@ export function SunshineCheckoutScenario({ appliedFixes, onSuccess }: ScenarioPr
         <div className="mb-5 pb-4 border-b border-slate-100 flex items-center justify-between">
           <div>
             <h3 className="font-bold text-base text-slate-900">Express Delivery</h3>
-            <p className="text-xs text-slate-500">Total: $38.50 (3 items)</p>
+            <p className="text-xs text-slate-600">Total: $38.50 (3 items)</p>
           </div>
-          <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+          <span className="text-xs font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
             Estimated: 25 mins
           </span>
         </div>
@@ -225,11 +224,12 @@ export function SunshineCheckoutScenario({ appliedFixes, onSuccess }: ScenarioPr
                 <div className="flex items-center gap-2">
                   <input
                     type="checkbox"
+                    aria-label="I agree to delivery terms"
                     checked={agreed}
                     onChange={(e) => setAgreed(e.target.checked)}
-                    className="w-3.5 h-3.5 border-slate-300 text-slate-400"
+                    className="w-3.5 h-3.5 border-slate-400 text-slate-600"
                   />
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-[11px] text-slate-500">
                     I agree to delivery terms
                   </span>
                 </div>
@@ -251,12 +251,12 @@ export function SunshineCheckoutScenario({ appliedFixes, onSuccess }: ScenarioPr
                 agreed
                   ? hasHighContrast
                     ? isSubmitting
-                      ? 'bg-slate-400 text-white cursor-wait'
-                      : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-md active:scale-[0.99] cursor-pointer'
+                      ? 'bg-slate-600 text-white cursor-wait'
+                      : 'bg-emerald-700 hover:bg-emerald-800 text-white shadow-md active:scale-[0.99] cursor-pointer'
                     : isSubmitting
                     ? 'bg-emerald-400 text-white cursor-pointer' // Flawed: still looks active!
                     : 'bg-emerald-400 text-white cursor-pointer'
-                  : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                  : 'bg-slate-200 text-slate-500 cursor-not-allowed'
               }`}
             >
               {isSubmitting ? (
@@ -274,9 +274,9 @@ export function SunshineCheckoutScenario({ appliedFixes, onSuccess }: ScenarioPr
         )}
       </div>
 
-      <div className="bg-slate-50 px-5 py-3 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+      <div className="bg-slate-50 px-5 py-3 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-600">
         <span className="flex items-center gap-1">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+          <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
           Encrypted 256-bit checkout
         </span>
         <span>WCAG Test Bed</span>

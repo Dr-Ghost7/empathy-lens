@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Eye, Compass, BookOpen, Layers } from 'lucide-react';
+import { Eye, Compass, BookOpen } from 'lucide-react';
 
 function ChromeIcon({ className = 'w-4 h-4' }: { className?: string }) {
   return (
@@ -53,7 +53,7 @@ export function Navbar() {
         </Link>
 
         {/* Navigation Items */}
-        <nav className="flex items-center gap-1 sm:gap-2">
+        <nav aria-label="Main navigation" className="flex items-center gap-1 sm:gap-2">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = pathname === item.href;
@@ -67,7 +67,7 @@ export function Navbar() {
                     : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5 text-zinc-500" />
+                <Icon aria-hidden="true" className="w-3.5 h-3.5 text-zinc-400" />
                 <span>{item.label}</span>
               </Link>
             );

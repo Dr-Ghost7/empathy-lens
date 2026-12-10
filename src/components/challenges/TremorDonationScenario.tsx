@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Heart, CheckCircle2, ShieldCheck, Sparkles, Loader2, AlertTriangle, WifiOff } from 'lucide-react';
+import { Heart, CheckCircle2, ShieldCheck, Loader2, AlertTriangle, WifiOff } from 'lucide-react';
 import { useLenses } from '@/context/LensContext';
 
 interface ScenarioProps {
@@ -235,6 +235,7 @@ export function TremorDonationScenario({ appliedFixes, onSuccess }: ScenarioProp
                 <div className="flex items-center gap-2">
                   <input
                     type="checkbox"
+                    aria-label="Add 3% fee to cover processing"
                     checked={coverFee}
                     onChange={(e) => setCoverFee(e.target.checked)}
                     className="w-3 h-3 text-slate-400"

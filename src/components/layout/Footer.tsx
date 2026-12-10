@@ -22,7 +22,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-zinc-200 font-semibold mb-3">Standards & References</h4>
+            <h2 className="text-zinc-200 font-semibold mb-3 text-xs">Standards & References</h2>
             <ul className="space-y-2">
               <li>
                 <a
@@ -58,11 +58,11 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-zinc-200 font-semibold mb-3">Navigation</h4>
+            <h2 className="text-zinc-200 font-semibold mb-3 text-xs">Navigation</h2>
             <ul className="space-y-2">
               <li>
                 <Link href="/" className="hover:text-zinc-200 transition-colors">
-                  Challenge Arena
+                  Simulator
                 </Link>
               </li>
               <li>
@@ -72,19 +72,19 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/lenses" className="hover:text-zinc-200 transition-colors">
-                  Full Lens Matrix
+                  Lens Guide
                 </Link>
               </li>
               <li>
                 <Link href="/about" className="hover:text-zinc-200 transition-colors">
-                  Methodology & Science
+                  Methodology & Limits
                 </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="pt-6 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-zinc-500 text-[11px]">
+        <div className="pt-6 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-zinc-400 text-[11px]">
           <p>© 2026 Empathy Lens. Built with Next.js, React & Tailwind CSS.</p>
           <div className="flex items-center gap-1">
             <span>Crafted for inclusive, human-centered frontend engineering</span>

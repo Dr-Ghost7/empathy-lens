@@ -4,15 +4,9 @@ import React, { useState } from 'react';
 import { useLenses } from '@/context/LensContext';
 import { LensContainer } from '@/components/lenses/LensContainer';
 import { LENS_LIST } from '@/lib/lenses';
-import { LensId } from '@/types';
 import {
-  Sliders,
   Layers,
-  Sparkles,
-  Info,
   Calculator,
-  ShieldCheck,
-  AlertTriangle,
   RotateCcw,
 } from 'lucide-react';
 
@@ -48,7 +42,7 @@ export default function PlaygroundPage() {
   const [preset, setPreset] = useState<'auth' | 'ecommerce' | 'table'>('auth');
 
   // Contrast calculator states
-  const [fgColor, setFgColor] = useState('#94a3b8');
+  const [fgColor, setFgColor] = useState('#0f172a');
   const [bgColor, setBgColor] = useState('#ffffff');
 
   const ratio = calculateContrastRatio(fgColor, bgColor);
@@ -98,15 +92,15 @@ export default function PlaygroundPage() {
               Stackable Lenses ({activeLenses.length} Active)
             </span>
             <div className="flex items-center gap-2 text-xs">
-              <span className="text-zinc-500">Intensity:</span>
+              <span className="text-zinc-400">Intensity:</span>
               {[0.6, 1.0, 1.4].map((v, i) => (
                 <button
                   key={v}
                   onClick={() => setIntensity(v)}
                   className={`px-2 py-0.5 rounded text-[11px] font-mono cursor-pointer transition-colors ${
                     intensity === v
-                      ? 'bg-emerald-600 text-white font-bold'
-                      : 'bg-zinc-800 text-zinc-400 hover:text-white'
+                      ? 'bg-emerald-500 text-zinc-950 font-bold'
+                      : 'bg-zinc-800 text-zinc-300 hover:text-white'
                   }`}
                 >
                   {i === 0 ? '0.6x' : i === 1 ? '1.0x' : '1.4x'}
@@ -145,6 +139,7 @@ export default function PlaygroundPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Sandbox Viewport */}
         <div className="lg:col-span-8 space-y-4">
+          <h2 className="sr-only">Component Preview Stage</h2>
           <div className="flex items-center justify-between bg-zinc-900 border border-zinc-800 p-3 px-4 rounded-2xl">
             <div className="flex items-center gap-2">
               <span className="text-xs font-semibold text-zinc-300">Preset Component:</span>
@@ -188,26 +183,28 @@ export default function PlaygroundPage() {
                 <div className="w-full max-w-sm bg-white text-slate-900 rounded-2xl p-6 shadow-xl border border-slate-200 space-y-4 font-sans">
                   <div>
                     <h3 className="font-extrabold text-base text-slate-900">Sign in to Account</h3>
-                    <p className="text-xs text-slate-500">Enter your credentials to continue</p>
+                    <p className="text-xs text-slate-600">Enter your credentials to continue</p>
                   </div>
 
                   <div className="space-y-3">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-800 mb-1">
+                      <label htmlFor="sandbox-email" className="block text-xs font-semibold text-slate-800 mb-1">
                         Email Address
                       </label>
                       <input
+                        id="sandbox-email"
                         type="email"
                         placeholder="you@company.com"
-                        className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900 placeholder:text-slate-400"
+                        className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900 placeholder:text-slate-500"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-800 mb-1">
+                      <label htmlFor="sandbox-password" className="block text-xs font-semibold text-slate-800 mb-1">
                         Password
                       </label>
                       <input
+                        id="sandbox-password"
                         type="password"
                         placeholder="••••••••"
                         className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900"
@@ -216,16 +213,16 @@ export default function PlaygroundPage() {
 
                     <div className="flex items-center justify-between text-xs pt-1">
                       <label className="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" className="w-4 h-4 rounded text-emerald-600" />
+                        <input type="checkbox" className="w-4 h-4 rounded text-emerald-700" />
                         <span className="text-slate-600">Remember for 30 days</span>
                       </label>
-                      <a href="#forgot" className="text-emerald-700 font-semibold hover:underline">
+                      <a href="#forgot" className="text-emerald-800 font-semibold hover:underline">
                         Forgot?
                       </a>
                     </div>
                   </div>
 
-                  <button className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-colors cursor-pointer">
+                  <button className="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-md transition-colors cursor-pointer">
                     Sign In
                   </button>
                 </div>
@@ -317,22 +314,24 @@ export default function PlaygroundPage() {
           <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 shadow-xl space-y-5">
             <div className="flex items-center gap-2 pb-3 border-b border-zinc-800">
               <Calculator className="w-4 h-4 text-emerald-400" />
-              <h3 className="text-sm font-bold text-white">WCAG 2.2 Contrast Calculator</h3>
+              <h2 className="text-sm font-bold text-white">WCAG 2.2 Contrast Calculator</h2>
             </div>
 
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 mb-1">
+                <label htmlFor="fg-hex-input" className="block text-xs font-semibold text-zinc-300 mb-1">
                   Foreground (Text) Hex
                 </label>
                 <div className="flex gap-2">
                   <input
                     type="color"
+                    aria-label="Foreground color picker"
                     value={fgColor}
                     onChange={(e) => setFgColor(e.target.value)}
                     className="w-10 h-9 rounded-lg border border-zinc-700 bg-zinc-800 cursor-pointer p-0.5"
                   />
                   <input
+                    id="fg-hex-input"
                     type="text"
                     value={fgColor}
                     onChange={(e) => setFgColor(e.target.value)}
@@ -342,17 +341,19 @@ export default function PlaygroundPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 mb-1">
+                <label htmlFor="bg-hex-input" className="block text-xs font-semibold text-zinc-300 mb-1">
                   Background Hex
                 </label>
                 <div className="flex gap-2">
                   <input
                     type="color"
+                    aria-label="Background color picker"
                     value={bgColor}
                     onChange={(e) => setBgColor(e.target.value)}
                     className="w-10 h-9 rounded-lg border border-zinc-700 bg-zinc-800 cursor-pointer p-0.5"
                   />
                   <input
+                    id="bg-hex-input"
                     type="text"
                     value={bgColor}
                     onChange={(e) => setBgColor(e.target.value)}
@@ -368,6 +369,29 @@ export default function PlaygroundPage() {
               className="p-4 rounded-xl border border-zinc-700 text-center font-bold text-sm shadow-inner transition-colors"
             >
               The quick brown fox jumps over the lazy dog.
+            </div>
+
+            <div className="flex items-center justify-between gap-2 text-[11px]">
+              <button
+                type="button"
+                onClick={() => {
+                  setFgColor('#94a3b8');
+                  setBgColor('#ffffff');
+                }}
+                className="text-zinc-400 hover:text-white underline cursor-pointer"
+              >
+                Test failing slate (#94a3b8)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setFgColor('#0f172a');
+                  setBgColor('#ffffff');
+                }}
+                className="text-emerald-400 hover:text-emerald-300 underline cursor-pointer"
+              >
+                Reset to AAA (#0f172a)
+              </button>
             </div>
 
             {/* Results Card */}
@@ -387,7 +411,7 @@ export default function PlaygroundPage() {
                       : 'bg-rose-950/40 border-rose-800/50 text-rose-300'
                   }`}
                 >
-                  <span className="block text-zinc-500 font-normal">AA Normal (4.5:1)</span>
+                  <span className="block text-zinc-300 font-normal">AA Normal (4.5:1)</span>
                   {passesNormalAA ? 'PASS' : 'FAIL'}
                 </div>
 
@@ -398,7 +422,7 @@ export default function PlaygroundPage() {
                       : 'bg-rose-950/40 border-rose-800/50 text-rose-300'
                   }`}
                 >
-                  <span className="block text-zinc-500 font-normal">AA Large (3:1)</span>
+                  <span className="block text-zinc-300 font-normal">AA Large (3:1)</span>
                   {passesLargeAA ? 'PASS' : 'FAIL'}
                 </div>
 
@@ -409,7 +433,7 @@ export default function PlaygroundPage() {
                       : 'bg-rose-950/40 border-rose-800/50 text-rose-300'
                   }`}
                 >
-                  <span className="block text-zinc-500 font-normal">AAA (7:1)</span>
+                  <span className="block text-zinc-300 font-normal">AAA (7:1)</span>
                   {passesAAA ? 'PASS' : 'FAIL'}
                 </div>
               </div>

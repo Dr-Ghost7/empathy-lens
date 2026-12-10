@@ -3,19 +3,10 @@
 import React, { useState } from 'react';
 import { LENS_LIST } from '@/lib/lenses';
 import { useLenses } from '@/context/LensContext';
-import { LensId } from '@/types';
 import {
-  Eye,
-  Sliders,
   Sparkles,
-  CheckCircle2,
-  AlertCircle,
-  HelpCircle,
   ShieldCheck,
-  MousePointer2,
-  Sun,
   Keyboard,
-  Zap,
   WifiOff,
   BellRing,
 } from 'lucide-react';
@@ -139,7 +130,7 @@ export default function LensesPage() {
 
                   {/* Interactive Visual Demonstration Box */}
                   <div className="bg-zinc-950/80 rounded-2xl p-4 border border-zinc-800/80 space-y-2">
-                    <div className="flex items-center justify-between text-[11px] text-zinc-500 font-mono">
+                    <div className="flex items-center justify-between text-[11px] text-zinc-400 font-mono">
                       <span>VISUAL PREVIEW</span>
                       <span>{isActive ? 'FILTER ACTIVE' : 'STANDARD'}</span>
                     </div>
@@ -162,21 +153,21 @@ export default function LensesPage() {
                         }}
                         className="grid grid-cols-4 gap-2 pt-1 transition-all duration-300"
                       >
-                        <div className="bg-emerald-500 rounded-xl p-2.5 text-center text-[11px] font-bold text-slate-950 shadow-sm">
+                        <div className="bg-emerald-400 rounded-xl p-2.5 text-center text-[11px] font-bold text-slate-950 shadow-sm">
                           Green
-                          <span className="block text-[9px] font-normal opacity-75">Success</span>
+                          <span className="block text-[10px] font-medium text-slate-900">Success</span>
                         </div>
-                        <div className="bg-rose-500 rounded-xl p-2.5 text-center text-[11px] font-bold text-white shadow-sm">
+                        <div className="bg-rose-700 rounded-xl p-2.5 text-center text-[11px] font-bold text-white shadow-sm">
                           Red
-                          <span className="block text-[9px] font-normal opacity-75">Error</span>
+                          <span className="block text-[10px] font-medium text-rose-100">Error</span>
                         </div>
                         <div className="bg-amber-400 rounded-xl p-2.5 text-center text-[11px] font-bold text-slate-950 shadow-sm">
                           Amber
-                          <span className="block text-[9px] font-normal opacity-75">Warning</span>
+                          <span className="block text-[10px] font-medium text-slate-900">Warning</span>
                         </div>
-                        <div className="bg-sky-500 rounded-xl p-2.5 text-center text-[11px] font-bold text-white shadow-sm">
+                        <div className="bg-sky-700 rounded-xl p-2.5 text-center text-[11px] font-bold text-white shadow-sm">
                           Blue
-                          <span className="block text-[9px] font-normal opacity-75">Info</span>
+                          <span className="block text-[10px] font-medium text-sky-100">Info</span>
                         </div>
                       </div>
                     )}
@@ -324,7 +315,7 @@ export default function LensesPage() {
                 </div>
 
                 {/* Footer Criterion Tag */}
-                <div className="mt-6 pt-4 border-t border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-500">
+                <div className="mt-6 pt-4 border-t border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-400">
                   <div className="flex items-center gap-1.5">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                     <span>

@@ -45,11 +45,9 @@ export function LensContainer({
   const [missedClick, setMissedClick] = useState<{ x: number; y: number } | null>(null);
 
   // Periodic Subway Tunnel Signal Drop (every 14s for 1.8s)
+  const isSlowNetwork = isLensActive('slow_network');
   useEffect(() => {
-    if (!isLensActive('slow_network')) {
-      setTunnelDrop(false);
-      return;
-    }
+    if (!isSlowNetwork) return;
 
     const interval = setInterval(() => {
       setTunnelDrop(true);
@@ -58,8 +56,11 @@ export function LensContainer({
       }, 1800);
     }, 14000);
 
-    return () => clearInterval(interval);
-  }, [isLensActive]);
+    return () => {
+      clearInterval(interval);
+      setTunnelDrop(false);
+    };
+  }, [isSlowNetwork]);
 
   // Determine CSS filter string
   const filters: string[] = [];
