@@ -217,7 +217,7 @@ export default function HomePage() {
             className="px-5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-medium text-xs border border-zinc-700 transition-colors flex items-center gap-2"
           >
             <ChromeIcon className="w-3.5 h-3.5 text-zinc-400" />
-            <span>Get Chrome Extension</span>
+            <span>Get the Extension (GitHub)</span>
           </a>
         </div>
       </section>

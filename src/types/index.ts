@@ -21,6 +21,7 @@ export interface LensInfo {
   description: string;
   prevalence: string;
   impairmentType: 'permanent' | 'temporary' | 'situational';
+  engineeringRule: string;
   wcagCriteria: {
     id: string;
     name: string;

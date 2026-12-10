@@ -37,7 +37,7 @@ export function ChallengeViewer({ challenge }: ChallengeViewerProps) {
     return initial;
   });
 
-  const [activeTab, setActiveTab] = useState<'simulate' | 'audit' | 'fix'>('simulate');
+  const [activeTab, setActiveTab] = useState<'simulate' | 'inspect' | 'fix'>('simulate');
   const [successCelebrated, setSuccessCelebrated] = useState(false);
 
   // Automatically ensure default lens is active when loading challenge
@@ -186,9 +186,9 @@ export function ChallengeViewer({ challenge }: ChallengeViewerProps) {
           </button>
 
           <button
-            onClick={() => setActiveTab('audit')}
+            onClick={() => setActiveTab('inspect')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              activeTab === 'audit'
+              activeTab === 'inspect'
                 ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 shadow-sm'
                 : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800'
             }`}
@@ -337,8 +337,8 @@ export function ChallengeViewer({ challenge }: ChallengeViewerProps) {
         </div>
       )}
 
-      {/* TAB 2: AUDIT & VIOLATIONS */}
-      {activeTab === 'audit' && (
+      {/* TAB 2: INSPECTION & VIOLATIONS */}
+      {activeTab === 'inspect' && (
         <div className="space-y-4 animate-in fade-in duration-200">
           <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
             <div>

@@ -299,15 +299,7 @@ export default function LensesPage() {
                       <div>
                         <strong className="text-zinc-200 font-semibold block">The Engineering Rule:</strong>
                         <span className="text-zinc-300 text-[11.5px]">
-                          {lens.id === 'deuteranopia' || lens.id === 'protanopia' || lens.id === 'tritanopia'
-                            ? 'Never rely on color alone to convey state. Always combine color with text and icons.'
-                            : lens.id === 'tremor'
-                            ? 'Ensure all interactive targets are at least 44x44px with generous spacing (WCAG 2.5.5).'
-                            : lens.id === 'keyboard_only'
-                            ? 'Never use outline: none without providing an equal or superior :focus-visible ring.'
-                            : lens.id === 'sunlight'
-                            ? 'Use at least 4.5:1 text contrast and avoid faint gray borders for input fields.'
-                            : 'Ensure clear visual hierarchy, large typography, and persistent status labels.'}
+                          {lens.engineeringRule}
                         </span>
                       </div>
                     </div>
@@ -317,9 +309,9 @@ export default function LensesPage() {
                 {/* Footer Criterion Tag */}
                 <div className="mt-6 pt-4 border-t border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-400">
                   <div className="flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                     <span>
-                      {lens.wcagCriteria.map((c) => `${c.id} ${c.name}`).join(' • ')}
+                      {lens.wcagCriteria.map((c) => `${c.id} ${c.name} (${c.level})`).join(' • ')}
                     </span>
                   </div>
                 </div>
@@ -327,6 +319,55 @@ export default function LensesPage() {
             );
           })}
         </div>
+
+        {/* Prevalence Sources */}
+        <section
+          aria-labelledby="sources-heading"
+          className="pt-6 border-t border-zinc-800/80 text-xs text-zinc-400 space-y-2"
+        >
+          <h2 id="sources-heading" className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+            Sources
+          </h2>
+          <p className="leading-relaxed">
+            Prevalence figures are drawn from public epidemiological references: color vision deficiency (
+            <a
+              href="https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-emerald-400 hover:underline"
+            >
+              National Eye Institute / NIH
+            </a>
+            ), global vision impairment &amp; glaucoma estimates (
+            <a
+              href="https://www.who.int/publications/i/item/9789241516570"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-emerald-400 hover:underline"
+            >
+              WHO World Report on Vision
+            </a>
+            ), Parkinson&apos;s disease (
+            <a
+              href="https://www.parkinson.org/understanding-parkinsons/statistics"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-emerald-400 hover:underline"
+            >
+              Parkinson&apos;s Foundation
+            </a>
+            ), and ADHD global pooled meta-analyses (
+            <a
+              href="https://chadd.org/about-adhd/general-prevalence/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-emerald-400 hover:underline"
+            >
+              CHADD
+            </a>
+            ).
+          </p>
+        </section>
       </div>
     </div>
   );
