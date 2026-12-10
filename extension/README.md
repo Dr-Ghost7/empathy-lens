@@ -2,7 +2,7 @@
 
 A Chrome & Chromium extension that injects real-time accessibility and sensory simulation lenses directly into **any live website**.
 
-Use it to audit websites in the wild (Google, Stripe, GitHub, or your target company's web app) under colorblindness, motor tremors, glare, and low visual acuity.
+Use it to test websites in the wild (Google, Stripe, GitHub, or your target company's web app) under colorblindness, motor tremors, glare, and low visual acuity.
 
 ---
 
